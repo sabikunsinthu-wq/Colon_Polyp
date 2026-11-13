@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.pth
+*.zip
+.ipynb_checkpoints/
+results/
+checkpoints/
+polyp_data/
+pranet_data/
+.env
