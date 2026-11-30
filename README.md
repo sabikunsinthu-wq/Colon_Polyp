@@ -32,8 +32,8 @@ Step-by-step instructions are in [INSTRUCTIONS.md](INSTRUCTIONS.md). In short: O
 
 ```bash
 pip install -r requirements.txt
-python scripts/01_train_eval.py --ablation full --seeds 0,1,2 --work out --kvasir /path/to/Kvasir-SEG --hf-repo Sinthia00/bamsfnet-polyp-seg --reuse-ckpt
-python scripts/02_explain_multiseed.py --work out --kvasir /path/to/Kvasir-SEG --hf-repo Sinthia00/bamsfnet-polyp-seg
+python scripts/01_train_eval.py --ablation full --seeds 0,1,2 --work out --kvasir /path/to/Kvasir-SEG --hf-repo Sinthia00/bamsfnet-retrain-2026 --reuse-ckpt
+python scripts/02_explain_multiseed.py --work out --kvasir /path/to/Kvasir-SEG --hf-repo Sinthia00/bamsfnet-retrain-2026
 python tools/make_results_zip.py --work out
 ```
 
@@ -45,9 +45,19 @@ python tools/make_results_zip.py --work out
 - CVC-ClinicDB (training), CVC-ColonDB and ETIS-LaribPolypDB (held-out tests): downloaded automatically from the Hugging Face mirror `saadwazir/MedCAGD-Dataset-Collection`.
 - CVC-300: downloaded from `Zyna1121/lightpranet-polyp-data` (the standard PraNet TestDataset) by `05_heldout_cvc300.py`.
 
+## Results reported in the paper
+
+`paper_results/retrain_2026/` holds every result file of the reported runs:
+
+- `per_run/`: per-seed evaluation (`final_results_<config>_seed<k>.csv`), training logs and times, the Grad-CAM audit of the full model and the model without the boundary head (`explain_*`), further metrics and the model-randomization test (`extra_metrics_*`, `randomization_*`), CVC-300 (`heldout_*`), the language-model explanations (`llm_explanations_improved_seed0.csv`) and the example figures.
+- `llm_comparison/`: constrained versus unconstrained language model on the same facts, and the blinded rating sheet (the rating key is kept private).
+- `summary/`: the tables used in the paper (main results, margin over ADSNet with Holm correction, ablation with Welch tests, Grad-CAM summary) and the run manifest.
+
+`python tools/paper_stats.py` recomputes the summary tables from `per_run/`. To reproduce the runs, open `notebooks/retrain_all.ipynb` on Kaggle and follow the session table at its top (four training sessions, one audit session).
+
 ## Reproducibility notes
 
-- The numbers in the paper come from the original notebook runs. GPU kernels are not bit-wise deterministic, so a fresh retraining gives close but not identical values.
+- The numbers in the paper come from the retraining in `notebooks/retrain_all.ipynb` (code commit `92bce8a`, Kaggle Tesla T4, November 2026): the full model and the three ablation variants, seeds 0, 1 and 2, all trained with the same code and protocol. The weights of these 12 models are on Hugging Face at [`Sinthia00/bamsfnet-retrain-2026`](https://huggingface.co/Sinthia00/bamsfnet-retrain-2026); the older repository `Sinthia00/bamsfnet-polyp-seg` holds earlier runs that are not used in the paper. GPU kernels are not bit-wise deterministic, so a fresh retraining gives close but not identical values.
 - Published baseline values used in the comparison are those listed in `scripts/01_train_eval.py` (`LITERATURE`); see the paper for sources and caveats.
 - The blinded rating sheet from `06_llm_comparison.py` is written once. If it already exists, new files get a `_NEW` suffix so a sheet already given to a rater is not overwritten.
 

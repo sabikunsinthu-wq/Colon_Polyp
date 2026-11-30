@@ -1,0 +1,4 @@
+recipe,seed,train_minutes,epochs,gpu
+abl_no_tricks,0,33.6,60,Tesla T4
+abl_no_tricks,1,33.6,60,Tesla T4
+abl_no_tricks,2,33.7,60,Tesla T4

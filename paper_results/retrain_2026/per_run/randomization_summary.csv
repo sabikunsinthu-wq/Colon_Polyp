@@ -1,0 +1,16 @@
+dataset,stage,randomized,n,nan_maps,spearman_mean,spearman_median,dice_of_randomized
+CVC-ColonDB,1,output heads,90,1,0.313,0.299,0.112
+CVC-ColonDB,2,+ decoder stage 1,90,0,-0.11,-0.086,0.156
+CVC-ColonDB,3,+ decoder stage 2,90,0,-0.13,-0.133,0.156
+CVC-ColonDB,4,"+ decoder stage 3, proj",90,0,-0.134,-0.137,0.156
+CVC-ColonDB,5,+ encoder (all layers),90,0,-0.014,-0.036,0.156
+ETIS-LaribPolypDB,1,output heads,90,7,0.295,0.309,0.03
+ETIS-LaribPolypDB,2,+ decoder stage 1,90,0,-0.022,0.016,0.091
+ETIS-LaribPolypDB,3,+ decoder stage 2,90,0,-0.05,-0.044,0.091
+ETIS-LaribPolypDB,4,"+ decoder stage 3, proj",90,0,-0.055,-0.048,0.091
+ETIS-LaribPolypDB,5,+ encoder (all layers),90,0,0.075,0.078,0.091
+Kvasir-SEG,1,output heads,90,1,0.185,0.193,0.073
+Kvasir-SEG,2,+ decoder stage 1,90,0,-0.082,0.05,0.227
+Kvasir-SEG,3,+ decoder stage 2,90,0,-0.104,-0.079,0.227
+Kvasir-SEG,4,"+ decoder stage 3, proj",90,0,-0.113,-0.089,0.227
+Kvasir-SEG,5,+ encoder (all layers),90,0,0.027,-0.031,0.227
