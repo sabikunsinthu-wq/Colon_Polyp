@@ -1,0 +1,4 @@
+recipe,seed,train_minutes,epochs,gpu
+improved,0,54.0,80,Tesla T4
+improved,1,54.2,80,Tesla T4
+improved,2,55.8,80,Tesla T4

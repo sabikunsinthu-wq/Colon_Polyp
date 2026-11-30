@@ -1,0 +1,13 @@
+seed,dataset,tta,dice,iou,n
+0,CVC-300 (held-out),False,0.9090404,0.8432391,60
+0,CVC-300 (held-out),True,0.9114242,0.8469945,60
+0,ETIS (sanity check),False,0.837164,0.758844,196
+0,ETIS (sanity check),True,0.83350366,0.7585988,196
+1,CVC-300 (held-out),False,0.9053101,0.8379442,60
+1,CVC-300 (held-out),True,0.9086914,0.8422709,60
+1,ETIS (sanity check),False,0.8265025,0.7428306,196
+1,ETIS (sanity check),True,0.84728986,0.766779,196
+2,CVC-300 (held-out),False,0.89666337,0.8260757,60
+2,CVC-300 (held-out),True,0.90464455,0.83793575,60
+2,ETIS (sanity check),False,0.8276876,0.75023633,196
+2,ETIS (sanity check),True,0.83678055,0.76133835,196
