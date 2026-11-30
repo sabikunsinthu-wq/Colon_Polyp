@@ -5,13 +5,13 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from bamsfnet.cli import parse
 
-_a = parse(__doc__, lambda p: p.add_argument("--csv", help="llm_explanations_improved_seed0.csv (default: output of 03_explain_llm.py)"))
+_cli_args = parse(__doc__, lambda p: p.add_argument("--csv", help="llm_explanations_improved_seed0.csv (default: output of 03_explain_llm.py)"))
 from bamsfnet.core import *
 from bamsfnet.llm_pipeline import *
 import glob, json, re, textwrap
 OUT = os.path.join(WORK, "results", "task7"); os.makedirs(OUT, exist_ok=True)
 _default = os.path.join(CFG.RESULTS_DIR, "kaggle_push", "llm_explanations_improved_seed0.csv")
-_csv = _a.csv or _default
+_csv = _cli_args.csv or _default
 assert os.path.exists(_csv), f"{_csv} not found - run scripts/03_explain_llm.py first or pass --csv"
 SRC = pd.read_csv(_csv).fillna("")
 print(len(SRC), "rows;", SRC.dataset.value_counts().to_dict(), "| device:", DEVICE)
