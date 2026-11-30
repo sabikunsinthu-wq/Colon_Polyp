@@ -53,7 +53,7 @@ python tools/make_results_zip.py --work out
 - `llm_comparison/`: constrained versus unconstrained language model on the same facts, and the blinded rating sheet (the rating key is kept private).
 - `summary/`: the tables used in the paper (main results, margin over ADSNet with Holm correction, ablation with Welch tests, Grad-CAM summary) and the run manifest.
 
-`python tools/paper_stats.py` recomputes the summary tables from `per_run/`. To reproduce the runs, open `notebooks/retrain_all.ipynb` on Kaggle and follow the session table at its top (four training sessions, one audit session).
+`python tools/paper_stats.py` recomputes the summary tables from `per_run/`. `python paper_figures/make_plots.py` and `python paper_figures/make_image_figures.py` redraw the paper's plots and example figures into `paper_figures/out/`; the TikZ sources of the architecture figure (Fig. 1) and the overview figure (Fig. S1) are in `paper_figures/tikz_*` (compile with `pdflatex`). To reproduce the runs, open `notebooks/retrain_all.ipynb` on Kaggle and follow the session table at its top (four training sessions, one audit session).
 
 ## Reproducibility notes
 

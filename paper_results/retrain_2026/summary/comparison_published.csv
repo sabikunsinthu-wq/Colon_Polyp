@@ -1,0 +1,7 @@
+method,encoder,Kvasir-SEG,CVC-ColonDB,ETIS
+PraNet,Res2Net-50,0.898,0.709,0.628
+Polyp-PVT,PVTv2-B2,0.917,0.808,0.787
+MEGANet,Res2Net-50,0.913,0.793,0.739
+EFA-Net,Res2Net,0.914,0.774,0.749
+ADSNet,EfficientNet-V2S,0.920,0.815,0.798
+"BAMSF-Net (ours, mean ± std, 3 seeds)",PVTv2-B2,0.924 ± 0.007,0.825 ± 0.008,0.833 ± 0.004

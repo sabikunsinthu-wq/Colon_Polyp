@@ -8,3 +8,4 @@ checkpoints/
 polyp_data/
 pranet_data/
 .env
+paper_figures/out/
